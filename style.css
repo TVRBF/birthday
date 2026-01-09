@@ -1,0 +1,44 @@
+:root{--pink:#ff7eb3;--lavender:#cdb4db;--peach:#ffd6a5;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Playfair Display',serif;overflow:hidden;}
+canvas{position:fixed;inset:0;pointer-events:none;z-index:0;}
+.panel{height:100vh;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative;z-index:1;background:linear-gradient(120deg,var(--pink),var(--lavender),var(--peach));background-size:300% 300%;animation:gradient 15s ease infinite;}
+.panel.active{display:flex;}
+.dark{background:radial-gradient(circle at top,#111,#000);color:white;}
+.entry-center{display:flex;flex-direction:column;align-items:center;}
+.torch{width:20px;height:20px;border-radius:50%;background:gold;box-shadow:0 0 20px gold,0 0 50px gold;cursor:pointer;animation:torchPulse 2s infinite;}
+@keyframes torchPulse{50%{transform:scale(1.5);}}
+.hint{opacity:0.7;margin-top:1rem;}
+h1{font-size:clamp(2.2rem,6vw,4rem);text-shadow:0 0 25px rgba(255,255,255,0.7);}
+.subtext{margin-top:1rem;opacity:0;}
+.line{opacity:0;font-size:clamp(1.2rem,3vw,2rem);margin:0.6rem 0;transform:translateY(20px);}
+.highlight{font-weight:600;}
+button{margin-top:2rem;padding:0.6rem 1.6rem;border-radius:30px;border:none;background:var(--pink);color:white;cursor:pointer;}
+#mute{position:fixed;top:1rem;right:1rem;z-index:2;}
+#carousel{position:relative;width:100%;height:250px;display:flex;justify-content:center;align-items:center;perspective:1200px;overflow:hidden;}
+.card{position:absolute;width:200px;height:200px;cursor:pointer;transform-style:preserve-3d;transition:transform 0.5s,z-index 0.5s;border-radius:15px;}
+.card-inner{position:relative;width:100%;height:100%;border-radius:15px;transform-style:preserve-3d;transition:transform 0.8s;}
+.card.flipped .card-inner{transform:rotateY(180deg);}
+.card-front,.card-back{position:absolute;width:100%;height:100%;border-radius:15px;backface-visibility:hidden;display:flex;align-items:center;justify-content:center;overflow:hidden;}
+.card-front img{width:100%;height:100%;object-fit:cover;border-radius:15px;}
+.card-back{background:rgba(255,182,193,0.9);color:#000;transform:rotateY(180deg);padding:1rem;text-align:center;font-family:'Pacifico',cursive;font-size:1rem;}
+.timeline-carousel{display:flex;justify-content:flex-start;align-items:center;overflow:hidden;gap:4rem;padding:2rem;}
+.milestone{display:flex;flex-direction:column;align-items:center;flex:0 0 auto;position:relative;}
+.milestone .circle{width:40px;height:40px;border-radius:50%;background:linear-gradient(45deg,#ff9a9e,#fad0c4);box-shadow:0 0 15px rgba(255,182,193,0.7);margin-bottom:0.5rem;transition:transform 0.3s,box-shadow 0.3s;}
+.milestone:hover .circle{transform:scale(1.3);box-shadow:0 0 25px rgba(255,182,193,1);}
+.milestone p{text-align:center;color:#222;font-family:'Poppins',sans-serif;font-size:0.9rem;}
+.milestone span{font-size:0.8rem;color:#ff6f91;}
+.heart-interaction{margin-top:2rem;text-align:center;}
+.heart-breath{font-size:3rem;cursor:pointer;animation:breath 1.5s infinite alternate;}
+@keyframes breath{0%{transform:scale(1)}100%{transform:scale(1.3)}}
+.hidden-message{opacity:0;margin-top:1rem;font-family:'Pacifico';font-size:1.2rem;}
+#journeyContinue,#surpriseContinue{margin-top:2rem;padding:0.6rem 1.6rem;border-radius:30px;border:none;background:var(--pink);color:white;cursor:pointer;}
+.gift-box{font-size:5rem;cursor:pointer;animation:floatGift 2s ease-in-out infinite alternate;}
+@keyframes floatGift{0%{transform:translateY(0)}100%{transform:translateY(-15px)}}
+#letter{opacity:0;margin-top:2rem;padding:2rem;background:rgba(255,192,203,0.9);border-radius:15px;text-align:center;font-family:'Pacifico';font-size:1.2rem;max-width:400px;box-shadow:0 0 25px rgba(255,182,193,0.7);}
+#finale{background:#fce4ec;color:#222;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;}
+.final-text{font-family:'Pacifico';font-size:2rem;margin-bottom:2rem;text-align:center;opacity:0;transform:scale(0.8);}
+#replayFinale{padding:0.5rem 1rem;font-size:1rem;background:#ff6f91;color:#fff;border:none;border-radius:10px;cursor:pointer;}
+canvas.fireworks{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;}
+@keyframes gradient{0%{background-position:0% 50%;}50%{background-position:100% 50%;}100%{background-position:0% 50%;}}
+@media(max-width:768px){#carousel{height:200px}.card{width:140px;height:140px}.timeline-carousel{gap:2rem}.milestone p{font-size:0.8rem;}}
